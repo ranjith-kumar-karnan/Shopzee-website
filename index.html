@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopzee - Everything You Need, All in One Place</title>
+  <meta name="description" content="Shopzee - simple online shopping website built with HTML, CSS, and JavaScript.">
+  <meta property="og:title" content="Shopzee - Everything You Need, All in One Place">
+  <meta property="og:description" content="Shop electronics, fashion, clothing, and accessories.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="header">
+    <div class="container nav-row">
+      <a href="#home" class="brand">Shopzee</a>
+
+      <button type="button" class="menu-btn" id="menuBtn">Menu</button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="nav-btn" id="loginOpenBtn">Login</button>
+        <button type="button" class="nav-btn hidden" id="accountOpenBtn">Account</button>
+        <button type="button" class="cart-btn" id="cartOpenBtn">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Home / Banner -->
+  <section class="hero" id="home">
+    <div class="container hero-row">
+      <div class="hero-left">
+        <h1>Welcome to Shopzee</h1>
+        <p class="tagline">Everything You Need, All in One Place.</p>
+        <p class="hero-desc">
+          Quality electronics, men's and women's clothes, shoes, and daily accessories at fair prices. Free delivery on orders above ₹499.
+        </p>
+        <a href="#products" class="btn-main">Shop Now</a>
+      </div>
+      <div class="hero-right">
+        <img
+          src="images/hero_myshop_banner_1797874839972.jpg"
+          alt="Shopzee banner with headphones, shirt, sunglasses, watch, and bag"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <h2 class="section-title">Our Products</h2>
+      <p class="section-sub">Search by product name or pick a category below.</p>
+
+      <div class="tools-row">
+        <div class="search-sort">
+          <input type="text" id="searchBox" placeholder="Search products...">
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="default">Sort: Default</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="cat-list" id="catList">
+          <button type="button" class="cat-btn active" data-cat="All">All</button>
+          <button type="button" class="cat-btn" data-cat="Electronics">Electronics</button>
+          <button type="button" class="cat-btn" data-cat="Fashion">Fashion</button>
+          <button type="button" class="cat-btn" data-cat="Men's Clothing">Men's Clothing</button>
+          <button type="button" class="cat-btn" data-cat="Women's Clothing">Women's Clothing</button>
+          <button type="button" class="cat-btn" data-cat="Accessories">Accessories</button>
+        </div>
+      </div>
+
+      <p class="item-info" id="itemInfo">Showing 20 products</p>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <p class="empty-msg hidden" id="noMatchMsg">No products found.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section bg-light" id="about">
+    <div class="container about-box">
+      <h2 class="section-title">About Shopzee</h2>
+      <p>
+        Shopzee is a simple online store started to make everyday shopping easy and affordable for everyone.
+        We offer electronics, clothing, footwear, and daily accessories with clear pricing in Indian Rupees.
+      </p>
+      <p>
+        No confusing steps — just pick what you like, add it to your cart, and place your order.
+        Your cart items and account stay saved right in your browser using localStorage.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container contact-row">
+      <div class="contact-left">
+        <h2 class="section-title left">Contact Us</h2>
+        <p>If you have any questions about our products, send us a quick message.</p>
+        <p class="contact-detail"><b>Email:</b> shopzee@gmail.com</p>
+        <p class="contact-detail"><b>Phone:</b> +91 98765 43210</p>
+        <p class="contact-detail"><b>Address:</b> Bengaluru, India</p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <label for="cName">Name</label>
+        <input type="text" id="cName" placeholder="Your name">
+        <p class="err" id="cNameErr"></p>
+
+        <label for="cEmail">Email</label>
+        <input type="email" id="cEmail" placeholder="Your email">
+        <p class="err" id="cEmailErr"></p>
+
+        <label for="cMsg">Message</label>
+        <textarea id="cMsg" rows="4" placeholder="Write your message..."></textarea>
+        <p class="err" id="cMsgErr"></p>
+
+        <button type="submit" class="btn-main full">Submit</button>
+        <p class="ok-msg hidden" id="cSuccess">Thank you! Your message has been sent.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <h3>Shopzee</h3>
+        <p>Everything You Need, All in One Place.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>shopzee@gmail.com</p>
+        <p>+91 98765 43210</p>
+        <p>Bengaluru, India</p>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Shopzee. All rights reserved. &nbsp;|&nbsp; <a href="#home" class="top-link">Back to top</a></p>
+  </footer>
+
+  <!-- Cart Side Box -->
+  <div class="overlay hidden" id="cartBg"></div>
+  <div class="cart-box hidden" id="cartBox">
+    <div class="box-head">
+      <h3>Your Cart (<span id="cartHeadCount">0</span>)</h3>
+      <button type="button" class="x-btn" id="cartCloseBtn">X</button>
+    </div>
+
+    <div class="cart-list" id="cartList">
+      <p class="ok-msg hidden" id="orderDoneMsg"></p>
+      <p class="empty-msg" id="cartEmptyMsg">Your cart is empty.</p>
+      <div id="cartItemsWrap"></div>
+    </div>
+
+    <div class="cart-bottom hidden" id="cartBottom">
+      <p class="sum-line">Total Items: <b id="sumItems">0</b></p>
+      <p class="sum-line total">Total Price: <b id="sumTotal">₹0</b></p>
+      <button type="button" class="btn-main full" id="orderBtn">Place Order</button>
+      <button type="button" class="btn-clear full" id="clearBtn">Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- Login / Sign Up Box -->
+  <div class="overlay hidden" id="authBg"></div>
+  <div class="popup hidden" id="authPopup">
+    <div class="box-head">
+      <h3 id="authHeading">Login</h3>
+      <button type="button" class="x-btn" id="authCloseBtn">X</button>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabLogin">Login</button>
+      <button type="button" class="tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" novalidate>
+      <label for="lEmail">Email</label>
+      <input type="email" id="lEmail" placeholder="Enter email">
+      <p class="err" id="lEmailErr"></p>
+
+      <label for="lPass">Password</label>
+      <input type="password" id="lPass" placeholder="Enter password">
+      <p class="err" id="lPassErr"></p>
+
+      <p class="err" id="lMainErr"></p>
+      <button type="submit" class="btn-main full">Login</button>
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" class="hidden" novalidate>
+      <label for="sName">Full Name</label>
+      <input type="text" id="sName" placeholder="Enter your name">
+      <p class="err" id="sNameErr"></p>
+
+      <label for="sEmail">Email</label>
+      <input type="email" id="sEmail" placeholder="Enter email">
+      <p class="err" id="sEmailErr"></p>
+
+      <label for="sPass">Password</label>
+      <input type="password" id="sPass" placeholder="Min 6 characters">
+      <p class="err" id="sPassErr"></p>
+
+      <label for="sConfirm">Confirm Password</label>
+      <input type="password" id="sConfirm" placeholder="Re-enter password">
+      <p class="err" id="sConfirmErr"></p>
+
+      <p class="err" id="sMainErr"></p>
+      <button type="submit" class="btn-main full">Create Account</button>
+    </form>
+
+    <p class="small-note">Note: Demo login only. Accounts are saved in your browser.</p>
+  </div>
+
+  <!-- Account Box -->
+  <div class="overlay hidden" id="accBg"></div>
+  <div class="popup hidden" id="accPopup">
+    <div class="box-head">
+      <h3>My Account</h3>
+      <button type="button" class="x-btn" id="accCloseBtn">X</button>
+    </div>
+    <p class="acc-line"><b>Name:</b> <span id="accName">-</span></p>
+    <p class="acc-line"><b>Email:</b> <span id="accEmail">-</span></p>
+    <p class="acc-line"><b>Cart Items:</b> <span id="accCart">0</span></p>
+    <button type="button" class="btn-logout full" id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- Small message bar -->
+  <div class="msg-bar hidden" id="msgBar"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
